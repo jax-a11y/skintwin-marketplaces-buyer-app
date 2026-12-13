@@ -14,7 +14,9 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # Pinned: the installed Playwright cannot install browsers on ubuntu-26.04
+    # (current ubuntu-latest). Return to ubuntu-latest after upgrading Playwright.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
